@@ -1,0 +1,23 @@
+name: vreme
+
+on:
+  schedule:
+    # din 10 in 10 minute (UTC)
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Actualizeaza vremea in #vreme
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          WEATHER_CHANNEL_ID: "1580250494931042374"
+        run: python weather_bot.py

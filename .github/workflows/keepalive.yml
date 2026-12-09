@@ -1,0 +1,28 @@
+name: keepalive
+
+# GitHub opreste automat workflow-urile programate dintr-un repo public
+# daca nu a mai fost nicio activitate 60 de zile. Acest job face un commit
+# mic la fiecare ~20 de zile, ca workflow-ul de vreme sa nu fie oprit.
+
+on:
+  schedule:
+    - cron: "0 3 */20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Commit de activitate
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > last-run.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add last-run.txt
+          git commit -m "keepalive $(date -u +%Y-%m-%d)" || exit 0
+          git push

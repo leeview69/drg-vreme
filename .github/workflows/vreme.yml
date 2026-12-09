@@ -21,4 +21,3 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           WEATHER_CHANNEL_ID: "1580250494931042374"
         run: python weather_bot.py
-x
